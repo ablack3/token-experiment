@@ -1,0 +1,77 @@
+{
+  "run_id": "20260821T114336Z",
+  "started_utc": "20260821T114336Z",
+  "n_calls": 1071,
+  "n_errors": 0,
+  "n_truncated": 0,
+  "total_cost_usd": 1.298637,
+  "wall_clock_s": 211.2,
+  "mock": false,
+  "models": {
+    "haiku": {
+      "id": "claude-haiku-4-5",
+      "label": "Haiku 4.5",
+      "tier": 1,
+      "supports_effort": false,
+      "thinking_default": "off",
+      "thinking_style": "budget"
+    },
+    "sonnet": {
+      "id": "claude-sonnet-5",
+      "label": "Sonnet 5",
+      "tier": 2,
+      "supports_effort": true,
+      "thinking_default": "adaptive",
+      "thinking_style": "adaptive"
+    },
+    "opus": {
+      "id": "claude-opus-5",
+      "label": "Opus 5",
+      "tier": 3,
+      "supports_effort": true,
+      "thinking_default": "adaptive",
+      "thinking_style": "adaptive"
+    }
+  },
+  "configs": [
+    "default",
+    "low_effort",
+    "no_thinking"
+  ],
+  "reps": 3,
+  "suites": [
+    "medium"
+  ],
+  "n_tasks": 51,
+  "max_tokens": 8000,
+  "workers": 8,
+  "pricing_table": "list",
+  "prices": {
+    "claude-haiku-4-5": {
+      "input": 1.0,
+      "output": 5.0
+    },
+    "claude-sonnet-5": {
+      "input": 3.0,
+      "output": 15.0
+    },
+    "claude-opus-5": {
+      "input": 5.0,
+      "output": 25.0
+    }
+  },
+  "system_prompt": "You are answering short, simple questions.\nReply with the final answer only. No preamble, no explanation, no restating the question, no markdown headings. If the answer is a number, give just the number. If the answer is asked for as JSON, output only the JSON.\nDo not include internal or system XML tags in your response.",
+  "anthropic_sdk_version": "0.125.0",
+  "python_version": "3.9.6",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "skipped_model_config_pairs": [
+    {
+      "model": "haiku",
+      "config": "low_effort"
+    },
+    {
+      "model": "haiku",
+      "config": "no_thinking"
+    }
+  ]
+}

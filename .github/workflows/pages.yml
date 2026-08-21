@@ -1,0 +1,72 @@
+name: Publish results to GitHub Pages
+
+# Renders report.qmd from the committed results in results/ and publishes it alongside
+# the analysis write-up. No API key and no model calls — the experiment data is in the
+# repo, so the report build is fully reproducible in CI.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "report.qmd"
+      - "ANALYSIS.html"
+      - "results/**"
+      - "tasks.py"
+      - "tasks_medium.py"
+      - "requirements.txt"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify graders before building the report
+        run: |
+          python tasks.py
+          python tasks_medium.py
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render report
+        run: quarto render report.qmd
+
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          cp ANALYSIS.html site/index.html
+          cp report.html site/report.html
+          test -s site/index.html && test -s site/report.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

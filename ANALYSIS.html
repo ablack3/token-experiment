@@ -1,0 +1,499 @@
+<title>Is a Cheaper Model Cheaper?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#F2F5F4; --surface:#FFFFFF; --surface-2:#E9EEEC;
+  --ink:#111A1C; --ink-2:#3D4B4E; --ink-3:#6B7B7E;
+  --rule:#D3DBD9; --rule-strong:#B4C0BD;
+  --accent:#14505C;
+  --haiku:#2F7A52; --sonnet:#2B558F; --opus:#9C4227;
+  --good:#2F7A52; --warn:#8A6410; --bad:#9C4227;
+  --track:#DDE4E2;
+  --shadow:0 1px 2px rgba(17,26,28,.05), 0 8px 24px -16px rgba(17,26,28,.25);
+  --measure:68ch;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1315; --surface:#131C1E; --surface-2:#1A2528;
+    --ink:#E7EDEB; --ink-2:#AEBDBA; --ink-3:#7C8D8A;
+    --rule:#253336; --rule-strong:#35474B;
+    --accent:#5FB3C4;
+    --haiku:#5FBE87; --sonnet:#6E9FDD; --opus:#DE8266;
+    --good:#5FBE87; --warn:#D5A83E; --bad:#DE8266;
+    --track:#222F32;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 28px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1315; --surface:#131C1E; --surface-2:#1A2528;
+  --ink:#E7EDEB; --ink-2:#AEBDBA; --ink-3:#7C8D8A;
+  --rule:#253336; --rule-strong:#35474B;
+  --accent:#5FB3C4;
+  --haiku:#5FBE87; --sonnet:#6E9FDD; --opus:#DE8266;
+  --good:#5FBE87; --warn:#D5A83E; --bad:#DE8266;
+  --track:#222F32;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 28px -18px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px; margin:0 auto; padding:0 24px 96px;}
+.col{max-width:var(--measure);}
+
+/* ---------- masthead ---------- */
+.masthead{padding:56px 0 32px; border-bottom:2px solid var(--ink); margin-bottom:0;}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--accent);
+}
+h1{
+  font-family:Newsreader,Georgia,serif; font-weight:500; font-size:clamp(2.5rem,6vw,4.1rem);
+  line-height:1.03; letter-spacing:-.02em; text-wrap:balance; margin:.28em 0 .3em;
+}
+.dek{font-size:1.16rem; color:var(--ink-2); max-width:60ch; margin:0 0 28px;}
+.facts{
+  display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--rule);
+  font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;
+}
+.fact{padding:14px 22px 14px 0; margin-right:22px; border-right:1px solid var(--rule); }
+.fact:last-child{border-right:0}
+.fact b{display:block; font-size:1.32rem; font-weight:600; letter-spacing:-.01em;}
+.fact span{font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3);}
+
+/* ---------- verdict ---------- */
+.verdict{
+  margin:40px 0 8px; background:var(--surface); border:1px solid var(--rule);
+  border-left:4px solid var(--accent); border-radius:3px; padding:26px 28px; box-shadow:var(--shadow);
+}
+.verdict h2{
+  font-family:Newsreader,Georgia,serif; font-weight:600; font-size:1.72rem;
+  margin:.15em 0 .4em; letter-spacing:-.01em; line-height:1.2;
+}
+.verdict p{margin:0 0 14px; max-width:var(--measure); color:var(--ink-2);}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{color:var(--ink); font-weight:600;}
+.claim{
+  font-family:Newsreader,Georgia,serif; font-style:italic; font-size:1.12rem;
+  color:var(--ink-2); border-left:2px solid var(--rule-strong); padding-left:16px; margin:0 0 20px;
+}
+
+/* ---------- sections ---------- */
+section{padding-top:56px;}
+h2.sec{
+  font-family:Newsreader,Georgia,serif; font-weight:600; font-size:2rem; letter-spacing:-.015em;
+  line-height:1.15; margin:.2em 0 .55em; text-wrap:balance;
+}
+h3{
+  font-family:"IBM Plex Sans",sans-serif; font-weight:600; font-size:1.02rem;
+  letter-spacing:.005em; margin:34px 0 10px;
+}
+p{margin:0 0 16px; max-width:var(--measure);}
+ul{margin:0 0 16px; padding-left:1.1em; max-width:var(--measure);}
+li{margin-bottom:8px;}
+li::marker{color:var(--ink-3);}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.88em;}
+code{background:var(--surface-2); padding:.12em .38em; border-radius:3px;}
+.note{font-size:.9rem; color:var(--ink-3); max-width:var(--measure);}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto; margin:22px 0; border:1px solid var(--rule); border-radius:3px; background:var(--surface);}
+table{border-collapse:collapse; width:100%; font-size:.9rem;}
+th,td{padding:9px 14px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--rule);}
+th:first-child,td:first-child{text-align:left;}
+thead th{
+  font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:500; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); background:var(--surface-2); border-bottom:1px solid var(--rule-strong);
+}
+tbody td{font-variant-numeric:tabular-nums; font-family:"IBM Plex Mono",monospace;}
+tbody td:first-child{font-family:"IBM Plex Sans",sans-serif;}
+tbody tr:last-child td{border-bottom:0;}
+tr.grp td{background:var(--surface-2); font-family:"IBM Plex Mono",monospace; font-size:10.5px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); text-align:left;}
+td.hi{color:var(--ink); font-weight:600;}
+td.dim{color:var(--ink-3);}
+.sw{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:8px; vertical-align:baseline;}
+.sw.h{background:var(--haiku)} .sw.s{background:var(--sonnet)} .sw.o{background:var(--opus)}
+
+/* ---------- bar charts ---------- */
+figure{margin:26px 0 8px;}
+figcaption{
+  font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:14px;
+}
+.chart{display:grid; gap:14px;}
+.chart-pair{display:grid; gap:34px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.grp-label{
+  font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-2); padding-bottom:8px;
+  border-bottom:1px solid var(--rule); margin-bottom:12px;
+}
+.row{display:grid; grid-template-columns:74px 1fr auto; align-items:center; gap:12px; margin-bottom:9px;}
+.row .name{font-size:12.5px; color:var(--ink-2);}
+.track{background:var(--track); height:16px; border-radius:2px; overflow:hidden;}
+.bar{height:100%; width:var(--w); border-radius:2px;}
+.bar.h{background:var(--haiku)} .bar.s{background:var(--sonnet)} .bar.o{background:var(--opus)}
+.row .val{
+  font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-variant-numeric:tabular-nums;
+  color:var(--ink); min-width:76px; text-align:right;
+}
+
+/* ---------- callout ---------- */
+.callout{
+  background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+  padding:20px 24px; margin:24px 0; box-shadow:var(--shadow);
+}
+.callout .eyebrow{display:block; margin-bottom:8px;}
+.callout p:last-child{margin-bottom:0;}
+
+/* ---------- code block ---------- */
+pre{
+  background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+  padding:16px 18px; overflow-x:auto; font-family:"IBM Plex Mono",monospace;
+  font-size:12.6px; line-height:1.7; margin:18px 0; color:var(--ink-2);
+}
+pre .c{color:var(--ink-3);}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:72px; padding-top:24px; border-top:2px solid var(--ink);
+  font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3);
+  display:flex; flex-wrap:wrap; gap:8px 28px;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">Experiment report &middot; 21 August 2026</div>
+  <h1>Is a cheaper model cheaper?</h1>
+  <p class="dek">A controlled test of the claim that small models burn enough extra tokens to
+  cost more than large ones. 2,604 API calls across 124 machine-graded tasks at two
+  difficulty levels.</p>
+  <div class="facts">
+    <div class="fact"><b>2,604</b><span>API calls</span></div>
+    <div class="fact"><b>124</b><span>graded tasks</span></div>
+    <div class="fact"><b>3</b><span>models</span></div>
+    <div class="fact"><b>7</b><span>configurations</span></div>
+    <div class="fact"><b>$2.22</b><span>total spend</span></div>
+    <div class="fact"><b>0</b><span>failed calls</span></div>
+  </div>
+</header>
+
+<div class="verdict">
+  <div class="eyebrow">Verdict</div>
+  <h2>The claim is false at both difficulty levels.</h2>
+  <p class="claim">&ldquo;Cheaper models actually use more tokens to accomplish the same work,
+  so the expensive model can end up cheaper.&rdquo;</p>
+  <p>Haiku 4.5 did not use more tokens. It used <strong>fewer</strong> &mdash; 7.6 output
+  tokens per easy task against Opus 5&rsquo;s 9.8, and 13.9 against 50.8 on medium tasks.
+  Thinking tokens scale <em>up</em> with model tier, not down.</p>
+  <p>Measured on cost per <em>correct</em> answer, which charges a wrong answer as a wasted
+  call, Haiku was <strong>6.2&times; cheaper than Opus on easy tasks and 6.9&times; cheaper on
+  medium ones</strong>. Raising task difficulty made the gap wider, not narrower.</p>
+  <p>The real finding is not about price. It is that Haiku&rsquo;s failures are
+  <strong>concentrated in specific task types</strong> &mdash; 12.5% correct on multi-step word
+  problems, 100% on extraction and combinatorics. That is a routing decision, not a
+  spend decision.</p>
+</div>
+
+<section>
+  <h2 class="sec">What was tested</h2>
+  <p>Three models answered the same prompts under an identical system prompt, identical
+  <code>max_tokens</code>, and no prompt caching. The only variable was the model, plus a
+  small set of effort and thinking flags run as separate conditions.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Suite</th><th>Tasks</th><th>Categories</th><th>Calls</th><th style="text-align:left">Contents</th></tr></thead>
+      <tbody>
+        <tr><td>Easy</td><td>73</td><td>12</td><td>1,533</td><td style="text-align:left" class="dim">One step: arithmetic, sentiment, field extraction, date reformatting, one-line code, factual recall</td></tr>
+        <tr><td>Medium</td><td>51</td><td>9</td><td>1,071</td><td style="text-align:left" class="dim">Several steps: multi-stage word problems, code tracing, SQL reasoning, regex authoring, date arithmetic, combinatorics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Protocol</h3>
+  <ul>
+    <li><strong>Deterministic grading.</strong> Numeric, exact-match, regex, or JSON equality.
+    Regex-authoring tasks are graded by <em>executing</em> the pattern the model wrote against
+    must-match and must-not-match strings. No LLM judge anywhere.</li>
+    <li><strong>Answer key computed, not typed.</strong> The medium suite derives every expected
+    answer in Python at import time &mdash; code-tracing answers come from running the snippet,
+    date answers from <code>datetime</code>, counting answers from <code>math.comb</code>. This
+    caught two errors in hand-written fixtures during development.</li>
+    <li><strong>3 repetitions</strong> per task &times; model &times; configuration, to expose
+    run-to-run variance.</li>
+    <li><strong>Usage read from the API,</strong> never self-reported. Cost computed from a
+    checked-in price table at standard list rates.</li>
+    <li><strong>Skipped, not faked.</strong> Haiku 4.5 has no <code>effort</code> parameter and
+    does not think by default, so its <code>low_effort</code> and <code>no_thinking</code>
+    conditions were skipped rather than re-run as duplicates of the default.</li>
+  </ul>
+  <p class="note">Prices used: Haiku 4.5 $1/$5, Sonnet 5 $3/$15, Opus 5 $5/$25 per million
+  input/output tokens. Sonnet 5&rsquo;s promotional rate was deliberately not used, so results
+  stay comparable after it expires.</p>
+</section>
+
+<section>
+  <h2 class="sec">Phase 1 &mdash; easy tasks</h2>
+  <p>On one-step work every model answered in roughly eight tokens. Accuracy differences were
+  small enough to sit near the noise floor.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Model</th><th>Accuracy</th><th>Input tok</th><th>Output tok</th><th>Thinking</th><th>$/1k calls</th><th>$/correct</th><th>vs Haiku</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw h"></span>Haiku 4.5</td><td>96.8%</td><td>102.1</td><td class="hi">7.6</td><td class="dim">0%</td><td>$0.140</td><td class="hi">$0.00014</td><td class="dim">1.0&times;</td></tr>
+        <tr><td><span class="sw s"></span>Sonnet 5</td><td>98.6%</td><td>128.6</td><td>9.0</td><td class="dim">5.5%</td><td>$0.520</td><td>$0.00053</td><td>3.6&times;</td></tr>
+        <tr><td><span class="sw o"></span>Opus 5</td><td>98.6%</td><td>128.6</td><td>9.8</td><td class="dim">17.4%</td><td>$0.887</td><td>$0.00090</td><td class="hi">6.2&times;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Cluster-bootstrapped over tasks, Sonnet was +1.8 pp more accurate than Haiku
+  [0.0, +4.1] and Opus +1.8 pp [&minus;1.8, +6.9]. Neither is close to justifying a
+  3.6&times; or 6.2&times; price.</p>
+
+  <div class="callout">
+    <span class="eyebrow">Break-even</span>
+    <p>For the claim to hold, Haiku would need to burn <strong>157 output tokens per easy
+    task</strong> to reach Opus&rsquo;s per-call cost. It used 7.6 &mdash; a 21&times; gap.</p>
+  </div>
+
+  <p class="note">All three models failed the same two tasks. Haiku answered 968 and 976 for
+  <code>2^10 &minus; 3^4</code> (3 of 3 reps) and said &ldquo;No&rdquo; to whether
+  <em>level</em> is a palindrome (3 of 3). Opus wrote 13-word summaries when asked for ten
+  words or fewer (3 of 3).</p>
+</section>
+
+<section>
+  <h2 class="sec">Phase 2 &mdash; medium tasks</h2>
+  <p>Medium tasks were designed to engage both mechanisms that could flip the result: force the
+  large models to think, and push the small one past its capability. Both fired. They cancelled.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Model</th><th>Accuracy</th><th>Input tok</th><th>Output tok</th><th>Thinking</th><th>$/1k calls</th><th>$/correct</th><th>vs Haiku</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw h"></span>Haiku 4.5</td><td class="hi">64.1%</td><td>129.8</td><td class="hi">13.9</td><td class="dim">0%</td><td>$0.200</td><td class="hi">$0.00031</td><td class="dim">1.0&times;</td></tr>
+        <tr><td><span class="sw s"></span>Sonnet 5</td><td class="hi">98.0%</td><td>160.9</td><td>57.4</td><td>59.5%</td><td>$1.343</td><td>$0.00137</td><td>4.4&times;</td></tr>
+        <tr><td><span class="sw o"></span>Opus 5</td><td>96.7%</td><td>160.9</td><td>50.8</td><td>75.2%</td><td>$2.075</td><td>$0.00215</td><td class="hi">6.9&times;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <figcaption>Cost per correct answer &mdash; easy vs medium</figcaption>
+    <div class="chart-pair">
+      <div>
+        <div class="grp-label">Easy suite</div>
+        <div class="chart">
+          <div class="row"><span class="name">Haiku 4.5</span><div class="track"><div class="bar h" style="--w:6.5%"></div></div><span class="val">$0.00014</span></div>
+          <div class="row"><span class="name">Sonnet 5</span><div class="track"><div class="bar s" style="--w:24.7%"></div></div><span class="val">$0.00053</span></div>
+          <div class="row"><span class="name">Opus 5</span><div class="track"><div class="bar o" style="--w:41.9%"></div></div><span class="val">$0.00090</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="grp-label">Medium suite</div>
+        <div class="chart">
+          <div class="row"><span class="name">Haiku 4.5</span><div class="track"><div class="bar h" style="--w:14.4%"></div></div><span class="val">$0.00031</span></div>
+          <div class="row"><span class="name">Sonnet 5</span><div class="track"><div class="bar s" style="--w:63.7%"></div></div><span class="val">$0.00137</span></div>
+          <div class="row"><span class="name">Opus 5</span><div class="track"><div class="bar o" style="--w:100%"></div></div><span class="val">$0.00215</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Bars share a scale. The cheapest model stays cheapest
+    at both difficulty levels, and its margin grows.</p>
+  </figure>
+
+  <figure>
+    <figcaption>Output tokens per call &mdash; where the divergence happens</figcaption>
+    <div class="chart-pair">
+      <div>
+        <div class="grp-label">Easy suite</div>
+        <div class="chart">
+          <div class="row"><span class="name">Haiku 4.5</span><div class="track"><div class="bar h" style="--w:13.2%"></div></div><span class="val">7.6</span></div>
+          <div class="row"><span class="name">Sonnet 5</span><div class="track"><div class="bar s" style="--w:15.7%"></div></div><span class="val">9.0</span></div>
+          <div class="row"><span class="name">Opus 5</span><div class="track"><div class="bar o" style="--w:17.1%"></div></div><span class="val">9.8</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="grp-label">Medium suite</div>
+        <div class="chart">
+          <div class="row"><span class="name">Haiku 4.5</span><div class="track"><div class="bar h" style="--w:24.2%"></div></div><span class="val">13.9</span></div>
+          <div class="row"><span class="name">Sonnet 5</span><div class="track"><div class="bar s" style="--w:100%"></div></div><span class="val">57.4</span></div>
+          <div class="row"><span class="name">Opus 5</span><div class="track"><div class="bar o" style="--w:88.5%"></div></div><span class="val">50.8</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <p>The bootstrap is unambiguous. Opus was +32.7 pp more accurate than Haiku
+  [+20.9, +45.1] while costing <strong>6.88&times; more per correct answer</strong>
+  [5.57, 8.48]; the probability that Opus is cheaper per correct answer is
+  <strong>0.000</strong> across 4,000 resamples. Sonnet: +34.0 pp [+22.9, +45.8] at
+  4.38&times; [3.58, 5.38], same probability.</p>
+</section>
+
+<section>
+  <h2 class="sec">Why the gap didn&rsquo;t close</h2>
+  <p>Harder tasks moved both quantities in the same direction, so their ratio barely changed.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Quantity, easy &rarr; medium</th><th>Haiku 4.5</th><th>Sonnet 5</th><th>Opus 5</th></tr></thead>
+      <tbody>
+        <tr><td>Calls emitting a thinking block</td><td class="dim">0% &rarr; 0%</td><td>5.5% &rarr; 59.5%</td><td>17.4% &rarr; 75.2%</td></tr>
+        <tr><td>Output tokens per call</td><td>7.6 &rarr; 13.9 <span class="dim">(1.8&times;)</span></td><td>9.0 &rarr; 57.4 <span class="dim">(6.4&times;)</span></td><td>9.8 &rarr; 50.8 <span class="dim">(5.2&times;)</span></td></tr>
+        <tr><td>Accuracy</td><td class="hi">96.8% &rarr; 64.1%</td><td>98.6% &rarr; 98.0%</td><td>98.6% &rarr; 96.7%</td></tr>
+        <tr><td>Cost per correct vs Haiku</td><td class="dim">1.0&times;</td><td>3.6&times; &rarr; 4.4&times;</td><td>6.2&times; &rarr; 6.9&times;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Haiku bought its accuracy collapse cheaply &mdash; its token count rose only 1.8&times;. The
+  large models bought their accuracy by thinking, and thinking is billed as output. The
+  accuracy they gained and the tokens they spent to gain it scaled together.</p>
+
+  <div class="callout">
+    <span class="eyebrow">Break-even, medium</span>
+    <p>Haiku would need <strong>389 output tokens per medium task</strong> to match Opus&rsquo;s
+    per-call cost, and 243 to match Sonnet&rsquo;s. It used 13.9 &mdash; gaps of 28&times; and
+    17&times;. Nothing observed is within an order of magnitude of the claim.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Two findings that weren&rsquo;t the question</h2>
+
+  <h3>Tokenizers differ, and on short prompts that is most of the bill</h3>
+  <p>Byte-identical prompts produced <strong>102.1 input tokens on Haiku 4.5 and 128.6 on
+  Sonnet 5 and Opus 5</strong> &mdash; a factor of 1.26. Model generations do not share a
+  tokenizer. Larger models therefore pay a higher rate <em>and</em> count more tokens for the
+  same text. With short prompts and short answers, this input-side difference is a large share
+  of the total gap, and it is invisible if you reason from the published per-token price alone.</p>
+
+  <h3>Thinking is elective, and turning it down is the largest single lever</h3>
+  <p>On medium tasks, the default configuration is not the efficient one.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Configuration (medium)</th><th>Accuracy</th><th>Output tok</th><th>$/1k calls</th><th>$/correct</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="5">Sonnet 5</td></tr>
+        <tr><td>default (adaptive thinking)</td><td class="hi">98.0%</td><td>57.4</td><td>$1.343</td><td>$0.00137</td></tr>
+        <tr><td>low effort</td><td>96.1%</td><td>36.8</td><td class="hi">$1.034</td><td class="hi">$0.00108</td></tr>
+        <tr><td>thinking disabled</td><td>87.6%</td><td>30.6</td><td>$0.941</td><td>$0.00107</td></tr>
+        <tr class="grp"><td colspan="5">Opus 5</td></tr>
+        <tr><td>default (adaptive thinking)</td><td>96.7%</td><td>50.8</td><td>$2.075</td><td>$0.00215</td></tr>
+        <tr><td>low effort</td><td>94.8%</td><td>39.3</td><td>$1.786</td><td>$0.00188</td></tr>
+        <tr><td>thinking disabled</td><td>92.2%</td><td>12.2</td><td>$1.109</td><td>$0.00120</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Two results stand out. <strong>Sonnet 5 at low effort matches Opus 5&rsquo;s default
+  accuracy (96.1% vs 96.7%) for half the cost</strong> &mdash; $1.034 against $2.075 per
+  thousand calls. And Sonnet&rsquo;s default configuration was the most accurate thing measured
+  anywhere, at 98.0%, beating Opus. Reaching for the largest model is not automatically
+  reaching for the most accurate one.</p>
+</section>
+
+<section>
+  <h2 class="sec">Where the small model breaks</h2>
+  <p>Haiku&rsquo;s 64.1% medium accuracy is not a uniform degradation. It is near-total failure
+  in three categories and parity in four.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Category (medium)</th><th>Haiku 4.5</th><th>Sonnet 5</th><th>Opus 5</th></tr></thead>
+      <tbody>
+        <tr><td>Multi-step word problems</td><td class="hi" style="color:var(--bad)">12.5%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>Table aggregation</td><td class="hi" style="color:var(--bad)">33.3%</td><td>80.0%</td><td>80.0%</td></tr>
+        <tr><td>Code tracing</td><td class="hi" style="color:var(--bad)">50.0%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>SQL reasoning</td><td style="color:var(--warn)">72.2%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>Date arithmetic</td><td style="color:var(--warn)">75.0%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>Regex authoring</td><td>83.3%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>Constrained logic</td><td>88.9%</td><td>100%</td><td>88.9%</td></tr>
+        <tr><td>Combinatorics</td><td class="hi" style="color:var(--good)">100%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>Multi-constraint extraction</td><td class="hi" style="color:var(--good)">100%</td><td>100%</td><td>100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Seven of the eight word problems failed all three repetitions. The failure mode is
+  <strong>chained arithmetic held across several steps</strong>, not reasoning generally &mdash;
+  Haiku scored 100% on combinatorics, which is harder to state but resolves in one calculation.</p>
+  <p>The practical conclusion is a routing rule, not a budget rule: extraction, classification,
+  formatting and single-shot recall go to the small model; anything carrying a number through
+  more than two steps does not.</p>
+</section>
+
+<section>
+  <h2 class="sec">What this does not measure</h2>
+  <ul>
+    <li><strong>Verbosity under a normal prompt.</strong> Every call used a system prompt
+    instructing terse, answer-only replies. That is what keeps the comparison clean, and it
+    also suppresses exactly the chattiness the original claim is partly about.</li>
+    <li><strong>Agent loops.</strong> All 2,604 calls are single-turn with ~100&ndash;160 token
+    prompts. The strongest surviving case for the claim is a weak model retrying, re-reading
+    context, and thrashing inside a multi-turn loop. Nothing here speaks to that.</li>
+    <li><strong>The true cost of a wrong answer.</strong> Cost per correct answer charges a
+    failure as one wasted call. It does not price a retry policy, escalation to a larger model,
+    or human cleanup &mdash; all of which favour the accurate model by more than shown.</li>
+    <li><strong>Long context and caching.</strong> Prompts sit below the ~1,024-token minimum
+    cacheable prefix, so prompt caching is not exercised. Real workloads carrying system
+    prompts and tool definitions shift cost further toward the input side.</li>
+    <li><strong>Grader depth.</strong> Graders are strict and shallow; a substantively correct
+    answer can be marked wrong. Every raw response is retained for inspection. Spot-checking
+    confirmed the failures reported above are genuine, not grading artifacts.</li>
+    <li><strong>Category selection.</strong> Haiku&rsquo;s medium accuracy is driven by which
+    categories were included. A suite weighted toward extraction would show a much smaller gap.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec">Reproduce it</h2>
+<pre><span class="c"># requires Python 3.9+, Quarto, and an Anthropic API key</span>
+export ANTHROPIC_API_KEY=sk-ant-...
+./run.sh --suite both --configs default,low_effort,no_thinking --reps 3
+</pre>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>File</th><th style="text-align:left">Role</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">tasks.py</td><td style="text-align:left" class="dim">73 easy tasks, graders, and a self-test that runs before any API call</td></tr>
+        <tr><td class="mono">tasks_medium.py</td><td style="text-align:left" class="dim">51 medium tasks with a computed answer key</td></tr>
+        <tr><td class="mono">experiment.py</td><td style="text-align:left" class="dim">runner: job list, concurrency, usage capture, cost, preflight</td></tr>
+        <tr><td class="mono">pricing.json</td><td style="text-align:left" class="dim">list and promotional price tables</td></tr>
+        <tr><td class="mono">report.qmd</td><td style="text-align:left" class="dim">Quarto data report with bootstrap intervals</td></tr>
+        <tr><td class="mono">results/raw_*.jsonl</td><td style="text-align:left" class="dim">every call, including full response text</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Two runs, 445.8 seconds of wall clock at 8 concurrent workers, zero failed
+  calls, zero responses truncated at <code>max_tokens</code>. Total spend $2.2218.</p>
+  <p>The full data report &mdash; bootstrap intervals, output-token distributions, per-category
+  accuracy, and the tasks where the models disagree &mdash; is published alongside this page at
+  <a href="https://ablack3.github.io/token-experiment/report.html">ablack3.github.io/token-experiment/report.html</a>.
+  Source: <a href="https://github.com/ablack3/token-experiment">github.com/ablack3/token-experiment</a>.</p>
+</section>
+
+<footer>
+  <span>2,604 calls &middot; 124 tasks &middot; 0 errors</span>
+  <span>Claude Haiku 4.5 &middot; Sonnet 5 &middot; Opus 5</span>
+  <span>List pricing, no caching, 3 reps</span>
+  <span>21 August 2026</span>
+</footer>
+
+</div>
